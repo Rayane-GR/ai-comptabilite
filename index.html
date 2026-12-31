@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Comptabilite — فواتير PDF للحاسوب والهاتف</title>
+<meta name="description" content="AI Comptabilite: أنشئ فواتير البيع ووصولات الطلب بصيغة PDF على الحاسوب والهاتف.">
+<link rel="icon" type="image/png" href="assets/icone.png">
+<link rel="apple-touch-icon" href="assets/icone.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+  :root { --ink:#000; --doux:#4d5566; --accent:#38c6ec; --bande:#0db5ed; --carte:#f2f2f2; --ligne:#ededed;
+          --reveal:cubic-bezier(.22,1,.36,1); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font:470 16px/1.6 Figtree, 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; color:var(--ink); background:#fff; overflow-x:hidden; }
+  [dir=rtl] body { font-family:'IBM Plex Sans Arabic', Figtree, 'Segoe UI', Tahoma, sans-serif; }
+  [dir=rtl] .fr, [dir=ltr] .ar { display:none !important; }
+  img, video { max-width:100%; display:block; }
+
+  .nav { position:sticky; top:12px; z-index:20; width:min(calc(100% - 32px), 880px); margin:22px auto 0; min-height:52px; background:#000; border-radius:26px; display:flex; align-items:center; gap:4px; padding:0 9px 0 22px; }
+  [dir=rtl] .nav { padding:0 22px 0 9px; }
+  .marque { color:#fff; font-weight:783; font-size:17px; text-decoration:none; margin-inline-end:auto; direction:ltr; white-space:nowrap; }
+  .marque b { color:var(--accent); }
+  .liens { display:flex; gap:4px; align-items:center; }
+  .liens a { color:#fff; text-decoration:none; font-size:15px; font-weight:500; padding:6px 12px; border-radius:17px; }
+  .liens a:hover { background:#ffffff1a; }
+  .nav button { border:0; border-radius:17px; height:34px; min-width:34px; padding:0 14px; font:inherit; font-size:14px; cursor:pointer; background:#fff; color:#000; }
+  .burger { display:none; }
+
+  .hero { text-align:center; padding:72px 20px 44px; }
+  h1 { font-weight:470; font-size:clamp(31px, 5.2vw, 56px); line-height:1.15; letter-spacing:-.045em; max-width:900px; margin:0 auto; text-wrap:balance; }
+  [dir=rtl] h1, [dir=rtl] h2, [dir=rtl] h3 { letter-spacing:0; }
+  [dir=rtl] h1 { font-weight:600; line-height:1.4; }
+  .sous { max-width:560px; margin:18px auto 0; color:var(--doux); }
+  .actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:28px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 24px; border-radius:20px; background:#000; color:#fff; border:1px solid #000; text-decoration:none; font:inherit; font-weight:500; font-size:15px; cursor:pointer; }
+  .btn.clair { background:#fff; color:#000; border-color:#d9d9d9; }
+  .btn[aria-disabled=true], .btn:disabled { background:#e4e6ea; border-color:#e4e6ea; color:#6b7280; cursor:not-allowed; }
+
+  .bande { position:relative; background:var(--bande); overflow:hidden; padding:64px 16px; }
+  .bande > video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center top; }
+  .maquette { position:relative; max-width:860px; margin:0 auto; background:var(--carte); border-radius:18px; padding:10px; box-shadow:0 0 0 1px #fff9, 0 0 12px 4px #ffffff80, 0 22px 64px #02486929; }
+  .maquette img { width:100%; height:auto; border-radius:10px; }
+
+  section { padding:76px 20px; scroll-margin-top:70px; }
+  .int { max-width:980px; margin:0 auto; }
+  h2 { font-weight:500; font-size:clamp(25px, 3.4vw, 38px); line-height:1.25; letter-spacing:-.03em; text-align:center; text-wrap:balance; }
+  .chapeau { text-align:center; color:var(--doux); max-width:600px; margin:10px auto 0; }
+  .gris { background:var(--carte); }
+  .video { margin-top:34px; border-radius:18px; overflow:hidden; background:#eef2f8; box-shadow:0 22px 64px #02486924; }
+  .video video { width:100%; height:auto; aspect-ratio:16/9; }
+  .grille { display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:12px; margin-top:36px; }
+  .case { background:#fff; border:1px solid var(--ligne); border-radius:16px; padding:22px; }
+  .case h3 { font-size:17px; font-weight:600; display:flex; gap:10px; align-items:center; }
+  .case h3::before { content:""; flex:none; width:10px; height:10px; border-radius:50%; background:var(--accent); }
+  .case p { color:var(--doux); margin-top:6px; font-size:15px; }
+  .duo { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-top:36px; }
+  .duo .case { background:#fff; display:flex; flex-direction:column; gap:12px; align-items:flex-start; }
+  .duo .case h3::before { display:none; }
+  .duo ol { padding-inline-start:20px; color:var(--doux); font-size:15px; }
+  .version { font-size:14px; color:var(--doux); }
+
+  form { max-width:560px; margin:34px auto 0; display:grid; gap:12px; }
+  label { display:grid; gap:5px; font-size:14px; font-weight:500; }
+  input, textarea { font:inherit; padding:11px 16px; border:1px solid #d9dde3; border-radius:16px; background:#fff; width:100%; }
+  input:focus-visible, textarea:focus-visible, .btn:focus-visible, .nav a:focus-visible, .nav button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  textarea { min-height:130px; resize:vertical; }
+  .etat { text-align:center; font-size:14px; color:var(--doux); min-height:1.6em; }
+  .coord { text-align:center; margin-top:22px; color:var(--doux); }
+  footer { background:#000; color:#b8b8b8; text-align:center; padding:28px 20px; font-size:13px; }
+
+  .marque { display:flex; align-items:center; gap:8px; }
+  .marque img { width:28px; height:28px; border-radius:8px; }
+  .hero { position:relative; isolation:isolate; }
+  .hero::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(420px 260px at 20% 30%, #38c6ec26, transparent 70%), radial-gradient(420px 260px at 80% 60%, #38c6ec1f, transparent 70%); animation:flotte 11s ease-in-out infinite alternate; }
+  @keyframes flotte { from { translate:-30px -8px; } to { translate:30px 14px; } }
+  .vagues { display:block; width:100%; height:70px; margin-bottom:-1px; }
+  .vagues path { animation:glisse 9s linear infinite; }
+  .vagues path:nth-child(2) { animation-duration:13s; }
+  .vagues path:nth-child(3) { animation-duration:18s; animation-direction:reverse; }
+  @keyframes glisse { from { transform:translateX(0); } to { transform:translateX(-1200px); } }
+  .btn, .case, .etape { transition:translate .25s var(--reveal), box-shadow .25s, background .25s, color .25s, border-color .25s; }
+  .btn:not([aria-disabled=true]):not(:disabled):hover { translate:0 -3px; background:var(--accent); border-color:var(--accent); color:#000; box-shadow:0 10px 24px #38c6ec55; }
+  .case:hover, .etape:hover { translate:0 -4px; box-shadow:0 16px 40px #02486918; border-color:var(--accent); }
+  .etapes { display:grid; grid-template-columns:repeat(auto-fit, minmax(215px, 1fr)); gap:12px; margin-top:26px; counter-reset:e; }
+  .etape { background:var(--carte); border:1px solid transparent; border-radius:18px; padding:20px; counter-increment:e; }
+  .etape::before { content:counter(e); display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:#000; color:#fff; font-weight:700; margin-bottom:12px; }
+  .etape b { display:block; font-weight:600; }
+  .etape span.ar, .etape span.fr { display:block; color:var(--doux); font-size:14px; }
+  .note { margin-top:14px; background:#000; color:#fff; border-radius:18px; padding:16px 22px; text-align:center; font-size:14px; }
+  kbd { font:600 13px Figtree, sans-serif; background:#fff; color:#000; border:1px solid #d9d9d9; border-bottom-width:3px; border-radius:8px; padding:1px 8px; }
+  /* Le contenu reste toujours visible ; l'animation s'ajoute quand il arrive à l'écran */
+  .revele.vu { animation:glisser .7s var(--reveal) backwards; }
+  @keyframes glisser { from { translate:0 26px; } to { translate:0 0; } }
+  .entre { animation:monte .62s var(--reveal) both; }
+  @keyframes monte { from { opacity:0; translate:0 14px; } to { opacity:1; translate:0 0; } }
+  @media (prefers-reduced-motion:reduce) { *, *::before, html { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+
+  @media (max-width:760px) {
+    .burger { display:block; }
+    .liens { display:none; position:absolute; top:calc(100% + 8px); inset-inline-end:0; flex-direction:column; align-items:stretch; min-width:210px; background:#000; border-radius:20px; padding:10px; }
+    .nav.ouvert .liens { display:flex; }
+    .liens a { padding:11px 14px; }
+    .hero { padding:52px 18px 34px; }
+    .bande { padding:34px 12px; }
+    section { padding:54px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="marque" href="#accueil"><img src="assets/icone.png" alt="">AI <b>Comptabilite</b></a>
+  <div class="liens" id="liens">
+    <a href="#demo"><span class="ar">كيف تستعمله</span><span class="fr">Comment l'utiliser</span></a>
+    <a href="#fonctions"><span class="ar">المزايا</span><span class="fr">Fonctions</span></a>
+    <a href="#telecharger"><span class="ar">التنزيل</span><span class="fr">Télécharger</span></a>
+    <a href="#contact"><span class="ar">التواصل</span><span class="fr">Contact</span></a>
+  </div>
+  <button type="button" id="langue" lang="fr">FR</button>
+  <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="liens" aria-label="Menu">☰</button>
+</nav>
+
+<main>
+  <header class="hero" id="accueil">
+    <h1 class="entre"><span class="ar">فواتيرك بصيغة PDF، على الحاسوب والهاتف</span><span class="fr">Vos factures en PDF, sur ordinateur et sur téléphone</span></h1>
+    <p class="sous entre"><span class="ar">AI Comptabilite ينشئ فواتير البيع ووصولات الطلب، ويحسب التخفيض والرسم على القيمة المضافة والطابع، ويعمل دون إنترنت.</span><span class="fr">AI Comptabilite crée vos factures de vente et bons de commande, calcule remise, TVA et timbre, et fonctionne sans Internet.</span></p>
+    <div class="actions entre">
+      <a class="btn" href="#telecharger"><span class="ar">تنزيل</span><span class="fr">Télécharger</span></a>
+      <a class="btn clair" href="#demo"><span class="ar">شاهد الفيديو</span><span class="fr">Voir la vidéo</span></a>
+    </div>
+  </header>
+
+  <div class="bande">
+    <video autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"
+      poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_125039_45a71f04-36dd-4620-99d8-7526316d439e.png"
+      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_125119_4963ddd4-c287-4044-b014-b68943cdd8bd.mp4"></video>
+    <div class="maquette entre">
+      <img src="assets/ecran-ar.png" width="1016" height="729" id="ecran" alt="AI Comptabilite">
+    </div>
+  </div>
+
+  <section id="demo">
+    <div class="int">
+      <h2><span class="ar">كيف تستعمل البرنامج</span><span class="fr">Comment l'utiliser</span></h2>
+      <p class="chapeau"><span class="ar">من التنزيل إلى أول فاتورة، في نحو دقيقتين وربع، بتعليق صوتي وببيانات تجريبية. اضغط <kbd>F4</kbd> لتبديل اللغة.</span><span class="fr">Du téléchargement à la première facture, en moins de trois minutes, avec commentaire parlé et données d'exemple. Touche <kbd>F4</kbd> pour changer de langue.</span></p>
+      <div class="video revele">
+        <video id="film" controls playsinline preload="none" poster="assets/affiche-ar.png" src="assets/demo-ar.mp4"></video>
+      </div>
+      <div class="etapes">
+        <div class="etape revele"><b><span class="ar">نزّل ملف ZIP</span><span class="fr">Téléchargez le ZIP</span></b><span class="ar">من قسم التنزيل أسفله.</span><span class="fr">Dans la rubrique Télécharger, plus bas.</span></div>
+        <div class="etape revele"><b><span class="ar">استخرج الملف</span><span class="fr">Extrayez-le</span></b><span class="ar">زر أيمن على الملف، ثم «استخراج الكل».</span><span class="fr">Clic droit sur le fichier, puis « Extraire tout ».</span></div>
+        <div class="etape revele"><b><span class="ar">شغّل البرنامج</span><span class="fr">Lancez le programme</span></b><span class="ar">اضغط مرتين على AI Comptabilite داخل المجلد المستخرج.</span><span class="fr">Double-cliquez sur AI Comptabilite dans le dossier extrait.</span></div>
+        <div class="etape revele"><b><span class="ar">أنشئ فاتورتك</span><span class="fr">Créez la facture</span></b><span class="ar">معلوماتك، ثم الزبون، ثم الأصناف، ثم «إنشاء الفاتورة».</span><span class="fr">Vos informations, le client, les articles, puis « Générer la facture ».</span></div>
+      </div>
+      <p class="note revele"><span class="ar">ملاحظة: إذا ظهر تحذير «قام Windows بحماية الكمبيوتر»، فاضغط «مزيد من المعلومات» ثم «التشغيل على أي حال». يظهر لأن البرنامج ليس له توقيع مدفوع. افعل ذلك فقط إذا نزّلته من هذا الموقع.</span><span class="fr">Note : si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires » puis « Exécuter quand même ». Le message apparaît car le programme n'a pas de signature payante. Faites-le seulement s'il vient de ce site.</span></p>
+    </div>
+  </section>
+  <section class="gris" id="fonctions">
+    <div class="int">
+      <h2><span class="ar">ما يفعله البرنامج</span><span class="fr">Ce que fait l'application</span></h2>
+      <div class="grille">
+        <div class="case"><h3><span class="ar">فاتورة ووصل طلب</span><span class="fr">Facture et bon de commande</span></h3><p class="ar">ملف PDF جاهز للطباعة أو الإرسال، والمبلغ مكتوب بالحروف، ولوغو مؤسستك أعلى اليسار إن أردت.</p><p class="fr">Un PDF prêt à imprimer ou à envoyer, avec le montant en lettres et, si vous voulez, votre logo en haut à gauche.</p></div>
+        <div class="case"><h3><span class="ar">الحساب تلقائي</span><span class="fr">Calculs automatiques</span></h3><p class="ar">التخفيض، وTVA 9% و19%، والطابع عند الدفع نقداً.</p><p class="fr">Remise, TVA 9 % et 19 %, timbre pour le paiement en espèces.</p></div>
+        <div class="case"><h3><span class="ar">ترقيم وحفظ</span><span class="fr">Numérotation et mémoire</span></h3><p class="ar">يقترح رقم الفاتورة التالي ويتذكر زبائنك ومورديك.</p><p class="fr">Propose le numéro suivant et retient vos clients et fournisseurs.</p></div>
+        <div class="case"><h3><span class="ar">فواتيرك السابقة</span><span class="fr">Vos anciennes factures</span></h3><p class="ar">افتحها، أو صحّحها، أو انسخها في فاتورة جديدة.</p><p class="fr">Ouvrez-les, corrigez-les ou reprenez-les pour une nouvelle facture.</p></div>
+        <div class="case"><h3><span class="ar">إرسال واستقبال برمز</span><span class="fr">Envoi et réception par code</span></h3><p class="ar">الفاتورة تُشفّر قبل إرسالها، ولا يقرؤها إلا من معه الرمز. يحتاج إلى الإنترنت.</p><p class="fr">La facture est chiffrée avant l'envoi ; il faut le code pour la lire. Nécessite Internet.</p></div>
+        <div class="case"><h3><span class="ar">لغتان ومظهران</span><span class="fr">Deux langues, deux thèmes</span></h3><p class="ar">واجهة بالعربية أو الفرنسية، فاتحة أو داكنة. الفاتورة بالفرنسية.</p><p class="fr">Interface en arabe ou en français, claire ou sombre. Facture en français.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="telecharger">
+    <div class="int">
+      <h2><span class="ar">التنزيل</span><span class="fr">Télécharger</span></h2>
+      <div class="duo">
+        <div class="case">
+          <h3><span class="ar">الهاتف (أندرويد)</span><span class="fr">Téléphone (Android)</span></h3>
+          <p class="version"><span class="ar">الإصدار 13 — أندرويد 5 فما فوق</span><span class="fr">Version 13 — Android 5 ou plus récent</span></p>
+          <a class="btn" href="https://github.com/Rayane-GR/ai-comptabilite/releases/latest/download/AIComptabilite.apk"><span class="ar">تنزيل ملف APK</span><span class="fr">Télécharger l'APK</span></a>
+          <ol class="ar"><li>افتح الملف بعد تنزيله.</li><li>إذا طلب الهاتف ذلك، اسمح بالتثبيت من المتصفح.</li><li>اضغط «تثبيت».</li></ol>
+          <ol class="fr"><li>Ouvrez le fichier téléchargé.</li><li>Si le téléphone le demande, autorisez l'installation depuis le navigateur.</li><li>Touchez « Installer ».</li></ol>
+        </div>
+        <div class="case">
+          <h3><span class="ar">الحاسوب (Windows)</span><span class="fr">Ordinateur (Windows)</span></h3>
+          <p class="version"><span class="ar">الإصدار 1.27 — Windows 10 أو 11</span><span class="fr">Version 1.27 — Windows 10 ou 11</span></p>
+          <a class="btn" href="https://github.com/Rayane-GR/ai-comptabilite/releases/latest/download/AI-Comptabilite-Windows.zip"><span class="ar">تنزيل ملف ZIP</span><span class="fr">Télécharger le ZIP</span></a>
+          <ol class="ar"><li>استخرج كل الملفات.</li><li>اقرأ ملف LISEZ-MOI داخل المجلد.</li><li>اضغط مرتين على AI Comptabilite.</li></ol>
+          <ol class="fr"><li>Extrayez tout le contenu.</li><li>Lisez le fichier LISEZ-MOI du dossier.</li><li>Double-cliquez sur AI Comptabilite.</li></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gris" id="contact">
+    <div class="int">
+      <h2><span class="ar">تواصل معنا</span><span class="fr">Contactez-nous</span></h2>
+      <form id="formulaire" novalidate>
+        <label><span><span class="ar">الاسم</span><span class="fr">Nom</span></span><input name="name" required autocomplete="name"></label>
+        <label><span><span class="ar">البريد الإلكتروني</span><span class="fr">E-mail</span></span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+        <label><span><span class="ar">الرسالة</span><span class="fr">Message</span></span><textarea name="message" required></textarea></label>
+        <button class="btn" id="envoyer" type="submit"><span class="ar">إرسال</span><span class="fr">Envoyer</span></button>
+        <p class="etat" id="etat" role="status"></p>
+      </form>
+      <p class="coord" id="coord"></p>
+    </div>
+  </section>
+</main>
+
+<svg class="vagues" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#38c6ec44" d="M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 T1500 30 T1800 30 T2100 30 T2400 30 V70 H0Z"/>
+  <path fill="#38c6ec77" d="M0 44 Q150 20 300 44 T600 44 T900 44 T1200 44 T1500 44 T1800 44 T2100 44 T2400 44 V70 H0Z"/>
+  <path fill="#000" d="M0 58 Q150 44 300 58 T600 58 T900 58 T1200 58 T1500 58 T1800 58 T2100 58 T2400 58 V70 H0Z"/>
+</svg>
+<footer dir="ltr">AI Comptabilite</footer>
+
+<script>
+  // À remplir avant la mise en ligne. endpoint : adresse du formulaire (ex. https://formspree.io/f/xxxx), ce n'est pas un secret.
+  var CONTACT = { endpoint: '', email: '', telephone: '', adresse: '' };
+
+  var h = document.documentElement, langue = document.getElementById('langue'),
+      nav = document.getElementById('nav'), burger = document.getElementById('burger'),
+      formulaire = document.getElementById('formulaire'), envoyer = document.getElementById('envoyer'), etat = document.getElementById('etat');
+  var messages = {
+    inactif: ['النموذج غير مفعّل بعد.', "Le formulaire n'est pas encore activé."],
+    incomplet: ['املأ الخانات الثلاث ببريد صحيح.', 'Remplissez les trois champs avec un e-mail valide.'],
+    envoi: ['جارٍ الإرسال…', 'Envoi en cours…'],
+    ok: ['وصلت رسالتك. شكراً.', 'Message envoyé. Merci.'],
+    echec: ['لم تُرسل الرسالة. حاول مرة أخرى.', "L'envoi a échoué. Réessayez."]
+  }, courant = '';
+  function dire(cle) { courant = cle; etat.textContent = cle ? messages[cle][h.lang === 'ar' ? 0 : 1] : ''; }
+  function choisir(l) {
+    h.lang = l; h.dir = l === 'ar' ? 'rtl' : 'ltr';
+    langue.textContent = l === 'ar' ? 'FR' : 'عربي';
+    langue.lang = l === 'ar' ? 'fr' : 'ar';
+    dire(courant);
+    var film = document.getElementById('film');
+    document.getElementById('ecran').src = 'assets/ecran-' + l + '.png';
+    if (film.getAttribute('src') !== 'assets/demo-' + l + '.mp4') {
+      film.pause();
+      film.poster = 'assets/affiche-' + l + '.png';
+      film.src = 'assets/demo-' + l + '.mp4';
+    }
+    try { localStorage.setItem('langue', l); } catch (e) {}
+  }
+  function basculer() { choisir(h.lang === 'ar' ? 'fr' : 'ar'); }
+  langue.onclick = basculer;
+  langue.title = 'F4';
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'F4' && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); basculer(); }
+  });
+
+  var calmes = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calmes && 'IntersectionObserver' in window) {
+    var voir = new IntersectionObserver(function (liste) {
+      liste.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); voir.unobserve(x.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll('.etape, .case, .video, .note').forEach(function (x, i) {
+      x.classList.add('revele'); x.style.animationDelay = (i % 3) * 90 + 'ms'; voir.observe(x);
+    });
+  } else document.querySelectorAll('.revele').forEach(function (x) { x.classList.remove('revele'); });
+
+  function menu(ouvert) { nav.classList.toggle('ouvert', ouvert); burger.setAttribute('aria-expanded', ouvert); }
+  burger.onclick = function (e) { e.stopPropagation(); menu(!nav.classList.contains('ouvert')); };
+  document.addEventListener('click', function () { menu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
+
+  document.getElementById('coord').textContent = [CONTACT.email, CONTACT.telephone, CONTACT.adresse].filter(Boolean).join(' · ');
+
+  if (!CONTACT.endpoint) { envoyer.disabled = true; courant = 'inactif'; }
+  formulaire.onsubmit = function (e) {
+    e.preventDefault();
+    if (!CONTACT.endpoint) return dire('inactif');
+    if (!formulaire.checkValidity()) return dire('incomplet');
+    envoyer.disabled = true; dire('envoi');
+    fetch(CONTACT.endpoint, { method: 'POST', body: new FormData(formulaire), headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw 0; formulaire.reset(); dire('ok'); })
+      .catch(function () { dire('echec'); })
+      .then(function () { envoyer.disabled = false; });
+  };
+
+  var choisie = 'ar';
+  try { choisie = localStorage.getItem('langue') || 'ar'; } catch (e) {}
+  choisir(choisie);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.bande video').removeAttribute('autoplay');
+</script>
+</body>
+</html>
